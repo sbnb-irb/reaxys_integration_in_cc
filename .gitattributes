@@ -1,0 +1,8 @@
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/A1_sign0_CC.h5 filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/A4_sign0_CC.h5 filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/B4_CC_preprocessed.h5 filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/B4_sign0_CC.h5 filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/inchikey_inchi_smiles_mappings_CC.tsv filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/B1_sign0_CC.h5 filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/E1_sign0_CC.h5 filter=lfs diff=lfs merge=lfs -text
+/aloy/home/grojas/BDF_colab/paper_analysis/github_repo/reaxys_integration_in_cc/data/best_performing_model_type.pkl filter=lfs diff=lfs merge=lfs -text
