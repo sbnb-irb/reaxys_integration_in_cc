@@ -254,6 +254,5 @@ data/
 src/
 notebooks/
 /figures/
-/preprocessing/
-/target_prediction/
+/target_prediction/*.h5
 models/target_prediction/library_predictions/
