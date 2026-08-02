@@ -27,7 +27,8 @@ outputs/
 src/
 notebooks/
 /figures/
+target_prediction/
 
 # Private: model artefacts not part of the public panel
-/target_prediction/*.h5
+/target_prediction/
 models/target_prediction/library_predictions/
