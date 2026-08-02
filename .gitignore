@@ -256,3 +256,4 @@ notebooks/
 /figures/
 /target_prediction/*.h5
 models/target_prediction/library_predictions/
+target_prediction
