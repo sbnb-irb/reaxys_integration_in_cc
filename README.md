@@ -10,7 +10,7 @@ Associated with: **Rojas, Dalton et al.** — *Expanding Chemical Checker bioact
 
 We release two components from this work:
 
-1. **Signaturizer** — a local model that generates bioactivity signatures - CC+Reaxys type IV (B4) - (128-dimensional) from SMILES.
+1. **Signaturizer** — a local model that generates 128-dimension bioactivity signatures - CC+Reaxys type IV (B4) - from SMILES.
 2. **Target prediction models** — 15 compound–target interaction classifiers built on CC+Reaxys B4 signatures.
 
 ![Figure 3](assets/fig_03.png)
