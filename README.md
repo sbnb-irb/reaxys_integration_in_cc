@@ -15,7 +15,7 @@ We release two components from this work:
 
 ![Figure 3](assets/fig_03.png)
 
-**Figure 3 | Compound–target interaction prediction models.**
+**Compound–target interaction prediction models.**
 (a) Target-specific models were built for all protein targets in the combined CC+Reaxys dataset with at least five annotated active compounds. Active molecules were paired with 10× or 100× randomly selected inactives to train KNNs, logistic regression, random forest, XGBoost, or MLP classifiers. The best-performing model per target was retrained on the full dataset. CC+Reaxys type IV signatures were used as input features; CC-only models were built for comparison on targets already present in the original CC dataset.
 (b) Proportion of targets for which models could be built (≥ 5 actives).
 (c) Breakdown by target category: those exclusive to CC+Reaxys vs. those shared with the original CC dataset. Darker shades = AUPRC > 0.95.
