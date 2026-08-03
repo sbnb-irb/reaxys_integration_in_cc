@@ -2,7 +2,7 @@
 
 The Chemical Checker (CC) encodes small-molecule bioactivity as numerical signatures across 25 spaces. Here we expand it by integrating over 20 million compound–target interactions from the Reaxys database, producing an enriched chemical space — CC+Reaxys — with broader target coverage than the original CC alone. We release the updated type IV (B4) signaturizer and 15 compound–target interaction classifiers trained on the new signatures.
 
-Associated with: **Rojas, Dalton et al.** — *Expanding Chemical Checker bioactivity signatures with Reaxys compound–target interaction data*
+Associated with: **Rojas, Dalton et al.** 
 
 
 
@@ -103,10 +103,10 @@ The 15 released target prediction models, grouped by how the CC+Reaxys dataset c
 | BIRC7 | only in CC+Reaxys | LogisticRegression | 50 | 0.98 | Baculoviral IAP repeat-containing protein 7 |
 | NHERF2 | only in CC+Reaxys | LogisticRegression | 143 | 0.99 | Na(+)/H(+) exchange regulatory cofactor NHE-RF2 |
 | GRIN2B | great advantage | XGBClassifier | 6138 | 0.99 | Glutamate receptor ionotropic, NMDA 2B |
-| TLR9 | great advantage | XGBClassifier | 10232 | 0.99 | Toll-like receptor 9 |
-| NLRP3 | great advantage | XGBClassifier | 4183 | 0.99 | NACHT, LRR and PYD domains-containing protein 3 |
-| STING1 | great advantage | XGBClassifier | 4705 | 0.99 | Stimulator of interferon genes protein |
-| MRGPRX2 | great advantage | XGBClassifier | 1295 | 0.98 | Mas-related G-protein coupled receptor member X2 |
+| RIPK1 | great advantage | XGBClassifier | 4978 | 1.00 | Receptor-interacting serine/threonine-protein kinase 1 |
+| CD274 | great advantage | XGBClassifier | 4743 | 1.00 | Programmed cell death 1 ligand 1 |
+| C5AR1 | great advantage | XGBClassifier | 6469 | 0.99 | C5a anaphylatoxin chemotactic receptor 1 |
+| LPAR1 | great advantage | XGBClassifier | 7176 | 1.00 | Lysophosphatidic acid receptor 1 |
 | MTAP | no advantage | LogisticRegression | 539 | 1.00 | S-methyl-5'-thioadenosine phosphorylase |
 | GCKR | no advantage | LogisticRegression | 212 | 1.00 | Glucokinase regulatory protein |
 | KAT6A | no advantage | LogisticRegression | 845 | 1.00 | Histone acetyltransferase KAT6A |
