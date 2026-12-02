@@ -11,7 +11,7 @@ import pickle
 import logging
 cc_package = # Path to the Chemical Checker package
 sys.path.append(cc_package)   # allow package import
-os.environ['CC_CONFIG'] = # You need to install the Chemical Checker and point to you ocnfig file
+os.environ['CC_CONFIG'] = # You need to install the Chemical Checker and point to you config file
 from chemicalchecker.util import logged
 from chemicalchecker.database import Dataset
 from chemicalchecker.util import psql
@@ -20,7 +20,7 @@ from chemicalchecker.core.preprocess import Preprocess
 
 # Variables
 dataset_code = 'B4.001'
-chembl_dbname = 'chembl_31' 
+chembl_dbname = # Name of the ChEMBL database in your local PostgreSQL server 
 graph_file = "graph.gpickle"
 features_file = "features.h5"
 class_prot_file = "class_prot.pickl"
@@ -39,14 +39,12 @@ cuts = {
     'other': -math.log10(1e-6)
 }
 
-
 def parse_chembl(ACTS=None):
 
     if ACTS is None:
         ACTS = collections.defaultdict(list)
 
-    # Read molrepo file
-
+    # Read molrepo file from the CC database and create a dictionary from chemblID to InChIKEY and from InChIKEY to InChI
     chemblid_inchikey = {}
     inchikey_inchi = {}
     molrepos = Molrepo.get_by_molrepo_name('chembl')
@@ -58,6 +56,7 @@ def parse_chembl(ACTS=None):
 
     # Query ChEMBL
     # We connect to a local ChEMBL database through our CC code and config
+    # Keep binding measurements of compounds against single proteins, with potency of at least 10 µM (pChEMBL >= 5)
     R = psql.qstring('''
     SELECT md.chembl_id, cseq.accession, act.pchembl_value
 
@@ -81,7 +80,7 @@ def parse_chembl(ACTS=None):
         chemblid = r[0]
         if chemblid not in chemblid_inchikey:
             continue
-        ACTS[(chemblid_inchikey[chemblid], r[1])] += [r[2]]
+        ACTS[(chemblid_inchikey[chemblid], r[1])] += [r[2]] # (InChIKEY, uniprotID) as key, pChEMBL as value
 
     return ACTS
 
@@ -91,14 +90,15 @@ def parse_bindingdb(ACTS=None, bindingdb_file=None):
     if ACTS is None:
         ACTS = collections.defaultdict(list)
 
-    def pchemblize(act):
+    def pchemblize(act): # from nM to pChEMBL
         try:
             act = act / 1e9
             return -math.log10(act)
         except:
             return None
 
-    def activity(ki, ic50, kd, ec50):
+    def activity(ki, ic50, kd, ec50): 
+        # get the minimum of the available activities (max binding) and convert to pChEMBL
         def to_float(s):
             s = s.replace("<", "")
             if s == '' or ">" in s or ">" in s:
@@ -117,8 +117,7 @@ def parse_bindingdb(ACTS=None, bindingdb_file=None):
             return pchembl
         return None
 
-    # Molrepo
-
+    # Read molrepo file from the CC database and create a dictionary from chemblID to InChIKEY and from InChIKEY to InChI
     bdlig_inchikey = {}
     inchikey_inchi = {}
     molrepos = Molrepo.get_by_molrepo_name("bindingdb")
@@ -129,7 +128,6 @@ def parse_bindingdb(ACTS=None, bindingdb_file=None):
         inchikey_inchi[molrepo.inchikey] = molrepo.inchi
 
     # Read header of BindingDB
-
     f = open(bindingdb_file, "r")
 
     header = f.readline()
@@ -147,14 +145,12 @@ def parse_bindingdb(ACTS=None, bindingdb_file=None):
 
     f.close()
 
-    # Now read activity
-
     # Now get the activity.
 
     f = open(bindingdb_file, "r")
     f.readline()
     for l in f:
-
+        # keep only records protein chain info, and with a single protein chain
         l = l.rstrip("\n").split("\t")
         if len(l) < nchains_idx:
             continue
@@ -163,22 +159,25 @@ def parse_bindingdb(ACTS=None, bindingdb_file=None):
         nchains = int(l[nchains_idx])
         if nchains != 1:
             continue
+        # Keep records with a valid InChIKEY
         bdlig = l[bdlig_idx]
         if bdlig not in bdlig_inchikey:
             continue
         inchikey = bdlig_inchikey[bdlig]
+        # Get the activity and convert to pChEMBL
         ki = l[ki_idx]
         ic50 = l[ic50_idx]
         kd = l[kd_idx]
         ec50 = l[ec50_idx]
         act = activity(ki, ic50, kd, ec50)
+        # Keep records with a valid uniprotID
         if not act:
             continue
         uniprot_ac = l[uniprot_ac_idx]
         if not uniprot_ac:
             continue
         for p in uniprot_ac.split(","):
-            ACTS[(inchikey, p)] += [act]
+            ACTS[(inchikey, p)] += [act] # Save info in the ACTS dictionary, with (InChIKEY, uniprotID) as key and pChEMBL as value
     f.close()
 
     return ACTS
@@ -224,7 +223,8 @@ def create_class_prot():
     for r in R:
         class_prot[r[0]] += [r[1]]
 
-    # According to Pharos ('cut' is defined outside the function)
+    # Assign activity cutoffs according to Pharos 
+    # (cuts is a dictionary with the cutoffs for each class, defined at the beginning of this script)
 
     protein_cutoffs = collections.defaultdict(list)
     
@@ -257,15 +257,6 @@ def create_class_prot():
         if r[1] is not None:
             G.add_edge(r[1], r[0])  # The tree
 
-    # Table with uniprot and classID
-    R = psql.qstring("SELECT cs.accession, cc.protein_class_id FROM component_sequences cs, component_class cc WHERE cs.component_id = cc.component_id AND cs.accession IS NOT NULL", chembl_dbname)
-
-    # overwrite class_prot (I don't know why, it is exactly the same code than before). It is a dictionary of uniprotID and classID
-    class_prot = collections.defaultdict(list)
-
-    for r in R:
-        class_prot[r[0]] += [r[1]]
-
     classes = set([c for k, v in class_prot.items() for c in v]) # all the classIDs that appear in class_prot
     class_path = collections.defaultdict(set) # It will save how to get from the children class to the parent class
     for c in classes:
@@ -275,11 +266,12 @@ def create_class_prot():
         class_path[c] = path
 
     return class_prot, protein_cutoffs, class_path, G, class_names 
-    # class_prot: dictionary from uniprotID to classIDs (1 uniprot can have several classes, 1 to many)
-    # protein_cutoffs: dictionary from uniprotID to smallest threshold according to the classes it belongs to (1 to 1)
-    # class_path: dictionary from classID to path to the parent classID (1 step away only I think)
-    # G: the graph connecting parent to children classes
-    # class_names: dict from classID to class name
+    # Output dictionaries:
+    # class_prot: UniProt ID -> list of classIDs (one protein can have several classes)
+    # protein_cutoffs: UniProt ID -> single cutoff, the minimum over the protein's classes
+    # class_path: classID -> set of ALL its ancestor classes up to the root (0), itself included
+    # G: directed graph of the ChEMBL protein classification tree (edges parent -> child)
+    # class_names: classID -> class name
 
 
 def process_activity_according_to_pharos(ACTS, class_prot, protein_cutoffs, class_path, G):
@@ -323,8 +315,8 @@ def process_activity_according_to_pharos(ACTS, class_prot, protein_cutoffs, clas
 def main(output,ACTS_file,ACTS_file_no_binding=None):    
     # Load input variables        
     output = output
-    ACTS_file = ACTS_file
-    ACTS_file_no_binding = ACTS_file_no_binding
+    ACTS_file = ACTS_file # generated in previous step (1_Rx_raw_data_preprocessing.py) ACTS_dict_direct_binding_info.p
+    ACTS_file_no_binding = ACTS_file_no_binding # generated in previous step (1_Rx_raw_data_preprocessing.py) ACTS_dict_indirect_binding_info.p
     method ='fit'
     features = None
     models_path = os.path.join(output, 'models')
@@ -338,24 +330,25 @@ def main(output,ACTS_file,ACTS_file_no_binding=None):
     else:
         print(models_path, "folder already exists.")
     
+    # Load Rx direct binding ACTS file
     with open(ACTS_file,'rb') as f:
         ACTS = pickle.load(f)
     
     # Parse ChEMBL and BindingDB 
     print(" Parsing ChEMBL")
 
-    ACTS = parse_chembl(ACTS)
+    ACTS = parse_chembl(ACTS) # Parse ChEMBL, starting from the ACTS dict generated in the previous step (1_Rx_raw_data_preprocessing.py)
 
     print(" Parsing BindingDB")
     
     bindingdb_file = os.path.join(
             aux_files_path, "BindingDB_All.tsv") # Download it from BindingDB
 
-    ACTS = parse_bindingdb(ACTS, bindingdb_file)
+    ACTS = parse_bindingdb(ACTS, bindingdb_file) # Parse BindingDB, starting from the ACTS dict containing Rx binding and ChEMBL info
     
-    # save dict for C3-C5 preprocessing
-    with open(os.path.join(output, 'ACTS_reaxysbinding_chembl_bindingdb.p'),'wb') as f:
-        pickle.dump(ACTS,f)
+    # # save dict for C3-C5 preprocessing
+    # with open(os.path.join(output, 'ACTS_reaxysbinding_chembl_bindingdb.p'),'wb') as f:
+    #     pickle.dump(ACTS,f)
     
     if ACTS_file_no_binding: # info coming from datapoints not directly measuring binding but reporting CPD-target pairs
         print(' Adding reaxys data with no binding info')
@@ -372,9 +365,9 @@ def main(output,ACTS_file,ACTS_file_no_binding=None):
         del ACTS_no_binding
         del ACTS_no_binding_subset
 
-        # save dict for C3-C5 preprocessing
-        with open(os.path.join(output, 'ACTS_reaxysfull_chembl_bindingdb.p'),'wb') as f:
-            pickle.dump(ACTS,f)
+        # # save dict for C3-C5 preprocessing
+        # with open(os.path.join(output, 'ACTS_reaxysfull_chembl_bindingdb.p'),'wb') as f:
+        #     pickle.dump(ACTS,f)
             
     
     # Get protein_cutoffs, class_prot, class_path and G
@@ -408,9 +401,9 @@ if __name__ == '__main__':
     task_id = sys.argv[1]  # <TASK_ID>
     filename = sys.argv[2]
     # Load parameters
-    input_pickle = pickle.load(open(filename, 'rb')) # pickle file containing the input parameters for the task (output and ACTS_file)
+    input_pickle = pickle.load(open(filename, 'rb')) # pickle file containing the input parameters for the task (output and ACTS_files)
     output = input_pickle[task_id][0][0]
-    ACTS_file = input_pickle[task_id][0][1] # generated in previous step (notebook 1.)
+    ACTS_file = input_pickle[task_id][0][1] # generated in previous step
     try:
         ACTS_file_no_binding = input_pickle[task_id][0][2]
     except:

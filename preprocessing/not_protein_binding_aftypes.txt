@@ -1,0 +1,84 @@
+Beclin1-VPS34 interaction
+Protein recruitment inhibition
+Beclin1-cIAP1 interaction
+HR1/HR2 interaction
+Beclin1-TRAF2 interaction
+HIF-1alpha DNA binding
+Protein-ARE DNA interaction
+Cellular nuclear export inhibition
+HIF-2alpha DNA binding
+STAT DNA binding
+Beclin1-ATG14L interaction
+Protein binding to DNA
+protein - RNA interaction
+STAT5 DNA binding
+tissue binding
+Hb oxygen binding affinity
+protein DNA interaction
+STAT3 DNA binding
+DNA binding
+social interaction
+cellular binding
+Protein-DNA interaction
+growth inhibition
+Retrotransposon inhibition
+Protein-Promoter DNA binding
+synuclein fibril binding
+protein-DNA interaction
+protein - DNA interaction
+oxygen hemoglobin affinity
+Tissue binding
+DNA interaction
+NF-kB DNA binding
+cell binding
+RNA primer binding
+advanced glycation end products binding
+immune cell inhibition
+Microtubule Binding Assay
+NF-kB DNA binding
+BRD4 chromatin interaction
+Protein-DNA binding
+DNA primer binding
+brain section binding
+vasculature network formation inhibition
+protein RNA interaction
+Protein-DNA binding
+viral protein binding
+protein RNA interaction
+DNA primer binding
+ligand binding to cell
+IL-6 promoter of DNA protein interaction
+protein-DNA binding
+photoaffinity labelling
+fibrinogen binding assay
+Protein binding to DNA
+cellular binding
+STAT5 DNA binding
+RNA primer binding
+Glycosaminoglycan-protein binding
+protein - DNA interaction
+immune cell inhibition
+Cell binding
+advanced glycation end products binding
+Protein-Promoter DNA binding
+Hb oxygen binding affinity
+BRD4 chromatin interaction
+NF-kB DNA interaction
+Beclin1-cIAP1 interaction
+LPS-caspase 11 interaction
+synaptosomal binding
+HIF-2alpha DNA binding
+Beclin1-ATG14L interaction
+growth inhibition
+tissue binding
+HR1/HR2 interaction
+cellular binding
+tumor growth inhibition
+Beclin1-VPS34 interaction
+Beclin1-TRAF2 interaction
+fibrinogen binding
+HIF-1alpha DNA binding
+percent inhibition
+Protein recruitment inhibition
+Protein-ARE DNA interaction
+Cellular nuclear export inhibition
