@@ -3,249 +3,79 @@ PD1-PDL-inhibitor-1,Q9NZQ7,1.0,Q9NZQ7,CD274,Programmed cell death 1 ligand 1
 NDT-9513727,P21730,1.0,P21730,C5AR1,C5a anaphylatoxin chemotactic receptor 1
 W-54011,P21730,1.0,P21730,C5AR1,C5a anaphylatoxin chemotactic receptor 1
 acamprosate,P41279,0.9999,P41279,MAP3K8,Mitogen-activated protein kinase kinase kinase 8
-BMS-986020,Q9Y6L6,0.9999,Q9Y6L6,SLCO1B1,Solute carrier organic anion transporter family member 1B1
-genistein,P14061,0.9997,P14061,HSD17B1,17-beta-hydroxysteroid dehydrogenase type 1
 atomoxetine,P25929,0.9996,P25929,NPY1R,Neuropeptide Y receptor type 1
-amcinonide,P20815,0.9995,P20815,CYP3A5,Cytochrome P450 3A5
-genistein,Q9Y6L6,0.9994,Q9Y6L6,SLCO1B1,Solute carrier organic anion transporter family member 1B1
-amcinonide,Q08462,0.9994,Q08462,ADCY2,Adenylate cyclase type 2
-trimebutine,O95342,0.9994,O95342,ABCB11,Bile salt export pump
-genistein,P28074,0.9993,P28074,PSMB5,Proteasome subunit beta type-5
 BMS-986020,Q92633,0.9993,Q92633,LPAR1,Lysophosphatidic acid receptor 1
 KI-16425,Q92633,0.9993,Q92633,LPAR1,Lysophosphatidic acid receptor 1
-BMS-986020,O95342,0.9992,O95342,ABCB11,Bile salt export pump
-genistein,Q92731,0.9992,Q92731,ESR2,Estrogen receptor beta
-genistein,P02766,0.9992,P02766,TTR,Transthyretin
-atomoxetine,P28221,0.999,P28221,HTR1D,5-hydroxytryptamine receptor 1D
-genistein,P47989,0.999,P47989,XDH,Xanthine dehydrogenase/oxidase [Includes: Xanthine dehydrogenase
-genistein,P13569,0.9988,P13569,CFTR,Cystic fibrosis transmembrane conductance regulator
 atomoxetine,P48039,0.9988,P48039,MTNR1A,Melatonin receptor type 1A
 alclometasone-dipropionate,Q13332,0.9986,Q13332,PTPRS,Receptor-type tyrosine-protein phosphatase S
-amcinonide,P36956,0.9985,P36956,SREBF1,Sterol regulatory element-binding protein 1
-alclometasone-dipropionate,Q08462,0.9984,Q08462,ADCY2,Adenylate cyclase type 2
-genistein,Q9UNQ0,0.9984,Q9UNQ0,ABCG2,Broad substrate specificity ATP-binding cassette transporter ABCG2
-atomoxetine,P08913,0.9982,P08913,ADRA2A,Alpha-2A adrenergic receptor
 beclomethasone,Q9UHC9,0.9974,Q9UHC9,NPC1L1,NPC1-like intracellular cholesterol transporter 1
 PD1-PDL-inhibitor-1,Q15116,0.9973,Q15116,PDCD1,Programmed cell death protein 1
 amcinonide,P04150,0.9969,P04150,NR3C1,Glucocorticoid receptor
 isbufylline,P23526,0.9968,P23526,AHCY,Adenosylhomocysteinase
-beclomethasone,P20815,0.9966,P20815,CYP3A5,Cytochrome P450 3A5
-amantadine,O75751,0.9961,O75751,SLC22A3,Solute carrier family 22 member 3
-wiskostatin,Q92934,0.996,Q92934,BAD,Bcl2-associated agonist of cell death
-atomoxetine,P35367,0.9959,P35367,HRH1,Histamine H1 receptor
 alclometasone-dipropionate,P13631,0.995,P13631,RARG,Retinoic acid receptor gamma
-amcinonide,O95342,0.9938,O95342,ABCB11,Bile salt export pump
-amcinonide,P04278,0.9933,P04278,SHBG,Sex hormone-binding globulin
-wiskostatin,Q07820,0.9928,Q07820,MCL1,Induced myeloid leukemia cell differentiation protein Mcl-1
-amcinonide,Q96PH1,0.9927,Q96PH1,NOX5,NADPH oxidase 5
 estradiol-valerate,P62508,0.9925,P62508,ESRRG,Estrogen-related receptor gamma
-isbufylline,Q9BTU6,0.9925,Q9BTU6,PI4K2A,Phosphatidylinositol 4-kinase type 2-alpha
 neridronic-acid,P14324,0.9911,P14324,FDPS,Farnesyl pyrophosphate synthase
-atomoxetine,P31645,0.9906,P31645,SLC6A4,Sodium-dependent serotonin transporter
-atomoxetine,P28222,0.9897,P28222,HTR1B,5-hydroxytryptamine receptor 1B
-atomoxetine,P46098,0.9887,P46098,HTR3A,5-hydroxytryptamine receptor 3A
-wiskostatin,P57771,0.9879,P57771,RGS8,Regulator of G-protein signaling 8
 amcinonide,Q13332,0.9877,Q13332,PTPRS,Receptor-type tyrosine-protein phosphatase S
-amcinonide,P10275,0.9877,P10275,AR,Androgen receptor
 atomoxetine,Q05940,0.9868,Q05940,SLC18A2,Synaptic vesicular amine transporter
 neridronic-acid,O95749,0.985,O95749,GGPS1,Geranylgeranyl pyrophosphate synthase
 wiskostatin,Q05193,0.9825,Q05193,DNM1,Dynamin-1
-alclometasone-dipropionate,Q14973,0.9807,Q14973,SLC10A1,Hepatic sodium/bile acid cotransporter
-amantadine,Q12879,0.978,Q12879,GRIN2A,"Glutamate receptor ionotropic, NMDA 2A"
-amantadine,O15399,0.9771,O15399,GRIN2D,"Glutamate receptor ionotropic, NMDA 2D"
-wiskostatin,P49798,0.9749,P49798,RGS4,Regulator of G-protein signaling 4
 W-54011,Q16581,0.9748,Q16581,C3AR1,C3a anaphylatoxin chemotactic receptor
-acamprosate,P14679,0.9734,P14679,TYR,Tyrosinase
-wiskostatin,P49802,0.9721,P49802,RGS7,Regulator of G-protein signaling 7
-amantadine,Q14957,0.9715,Q14957,GRIN2C,"Glutamate receptor ionotropic, NMDA 2C"
 acetylcysteine,P15086,0.9696,P15086,CPB1,Carboxypeptidase B
-estradiol-valerate,P20618,0.9687,P20618,PSMB1,Proteasome subunit beta type-1
 trimebutine,P51787,0.9668,P51787,KCNQ1,Potassium voltage-gated channel subfamily KQT member 1
-wiskostatin,P09488,0.9637,P09488,GSTM1,Glutathione S-transferase Mu 1
-amcinonide,P08185,0.9605,P08185,SERPINA6,Corticosteroid-binding globulin
-atomoxetine,Q99884,0.959,Q99884,SLC6A7,Sodium-dependent proline transporter
 acetylcysteine,Q16348,0.9583,Q16348,SLC15A2,Solute carrier family 15 member 2
-alclometasone-dipropionate,Q9UGP5,0.9581,Q9UGP5,POLL,DNA polymerase lambda
-beclomethasone,P78417,0.9548,P78417,GSTO1,Glutathione S-transferase omega-1
-estradiol-valerate,P04278,0.9495,P04278,SHBG,Sex hormone-binding globulin
-acamprosate,Q01650,0.9491,Q01650,SLC7A5,Large neutral amino acids transporter small subunit 1
-H2L-5765834,P19320,0.9476,P19320,VCAM1,Vascular cell adhesion protein 1
-acamprosate,P18669,0.9452,P18669,PGAM1,Phosphoglycerate mutase 1
-wiskostatin,Q07817,0.9412,Q07817,BCL2L1,Bcl-2-like protein 1
-alclometasone-dipropionate,Q9NPD5,0.94,Q9NPD5,SLCO1B3,Solute carrier organic anion transporter family member 1B3
 acamprosate,O75936,0.9382,O75936,BBOX1,Gamma-butyrobetaine dioxygenase
-isbufylline,P19367,0.9365,P19367,HK1,Hexokinase-1
 amcinonide,Q08828,0.935,Q08828,ADCY1,Adenylate cyclase type 1
-amcinonide,P08235,0.9345,P08235,NR3C2,Mineralocorticoid receptor
-H2L-5765834,Q9Y6Q9,0.9337,Q9Y6Q9,NCOA3,Nuclear receptor coactivator 3
-acamprosate,P43351,0.9309,P43351,RAD52,DNA repair protein RAD52 homolog
-amcinonide,P06401,0.9308,P06401,PGR,Progesterone receptor
-acamprosate,Q9Y2K7,0.9301,Q9Y2K7,KDM2A,Lysine-specific demethylase 2A
-acamprosate,Q4U2R8,0.9219,Q4U2R8,SLC22A6,Solute carrier family 22 member 6
-amantadine,Q9UHC3,0.9216,Q9UHC3,ASIC3,Acid-sensing ion channel 3
-H2L-5765834,P18858,0.921,P18858,LIG1,DNA ligase 1
 amantadine,Q13003,0.9209,Q13003,GRIK3,"Glutamate receptor ionotropic, kainate 3"
 amantadine,P42785,0.9203,P42785,PRCP,Lysosomal Pro-X carboxypeptidase
 trimebutine,O60706,0.9187,O60706,ABCC9,ATP-binding cassette sub-family C member 9
-H2L-5765834,P05186,0.9186,P05186,ALPL,"Alkaline phosphatase, tissue-nonspecific isozyme"
-alclometasone-dipropionate,P10276,0.9181,P10276,RARA,Retinoic acid receptor alpha
-acamprosate,P42263,0.9167,P42263,GRIA3,Glutamate receptor 3
 alclometasone-dipropionate,P20701,0.915,P20701,ITGAL,Integrin alpha-L
 acetylcysteine,Q9P2J5,0.9142,Q9P2J5,LARS1,"Leucine--tRNA ligase, cytoplasmic"
-acetylcysteine,P49802,0.9138,P49802,RGS7,Regulator of G-protein signaling 7
-amantadine,P42263,0.9114,P42263,GRIA3,Glutamate receptor 3
-wiskostatin,P49795,0.9092,P49795,RGS19,Regulator of G-protein signaling 19
-H2L-5765834,P19367,0.9088,P19367,HK1,Hexokinase-1
 alclometasone-dipropionate,Q08828,0.9047,Q08828,ADCY1,Adenylate cyclase type 1
 alclometasone-dipropionate,O95470,0.9047,O95470,SGPL1,Sphingosine-1-phosphate lyase 1
-beclomethasone,O95342,0.9034,O95342,ABCB11,Bile salt export pump
-isbufylline,Q96FL8,0.9016,Q96FL8,SLC47A1,Multidrug and toxin extrusion protein 1
-amcinonide,P40145,0.9009,P40145,ADCY8,Adenylate cyclase type 8
-estradiol-valerate,O95718,0.9,O95718,ESRRB,Steroid hormone receptor ERR2
-amantadine,Q13002,0.8951,Q13002,GRIK2,"Glutamate receptor ionotropic, kainate 2"
-acetylcysteine,Q9UPP1,0.8929,Q9UPP1,PHF8,Histone lysine demethylase PHF8
-H2L-5765834,Q9UBY5,0.8831,Q9UBY5,LPAR3,Lysophosphatidic acid receptor 3
-atomoxetine,Q12931,0.8771,Q12931,TRAP1,"Heat shock protein 75 kDa, mitochondrial"
 acamprosate,P39086,0.8702,P39086,GRIK1,"Glutamate receptor ionotropic, kainate 1"
-acetylcysteine,P42263,0.8696,P42263,GRIA3,Glutamate receptor 3
 amantadine,P43004,0.8686,P43004,SLC1A2,Excitatory amino acid transporter 2
 acamprosate,P14324,0.8677,P14324,FDPS,Farnesyl pyrophosphate synthase
-alclometasone-dipropionate,Q04637,0.8664,Q04637,EIF4G1,Eukaryotic translation initiation factor 4 gamma 1
-genistein,Q13002,0.8661,Q13002,GRIK2,"Glutamate receptor ionotropic, kainate 2"
 amantadine,P48058,0.8606,P48058,GRIA4,Glutamate receptor 4
-atomoxetine,P23975,0.86,P23975,SLC6A2,Sodium-dependent noradrenaline transporter
 H2L-5765834,Q9H1C0,0.8581,Q9H1C0,LPAR5,Lysophosphatidic acid receptor 5
-acetylcysteine,Q9Y2K7,0.8574,Q9Y2K7,KDM2A,Lysine-specific demethylase 2A
-trimebutine,Q9NYV8,0.8512,Q9NYV8,TAS2R14,Taste receptor type 2 member 14
 acamprosate,Q13003,0.8495,Q13003,GRIK3,"Glutamate receptor ionotropic, kainate 3"
 acetylcysteine,Q16549,0.8477,Q16549,PCSK7,Proprotein convertase subtilisin/kexin type 7
-estradiol-valerate,P11474,0.8477,P11474,ESRRA,Steroid hormone receptor ERR1
 amantadine,Q15125,0.8472,Q15125,EBP,"3-beta-hydroxysteroid-Delta(8),Delta(7)-isomerase"
-acamprosate,P50391,0.8466,P50391,NPY4R,Neuropeptide Y receptor type 4
-H2L-5765834,P24666,0.8425,P24666,ACP1,Low molecular weight phosphotyrosine protein phosphatase
-genistein,P03372,0.8408,P03372,ESR1,Estrogen receptor
-atomoxetine,Q01959,0.84,Q01959,SLC6A3,Sodium-dependent dopamine transporter
-acetylcysteine,Q01650,0.8389,Q01650,SLC7A5,Large neutral amino acids transporter small subunit 1
 acetylcysteine,Q13003,0.8388,Q13003,GRIK3,"Glutamate receptor ionotropic, kainate 3"
-isbufylline,Q9Y6Q9,0.8342,Q9Y6Q9,NCOA3,Nuclear receptor coactivator 3
-isbufylline,O94953,0.8316,O94953,KDM4B,Lysine-specific demethylase 4B
 acamprosate,Q16348,0.8304,Q16348,SLC15A2,Solute carrier family 15 member 2
 genistein,P62508,0.8302,P62508,ESRRG,Estrogen-related receptor gamma
-beclomethasone,P39877,0.8277,P39877,PLA2G5,Phospholipase A2 group V
 acetylcysteine,O75936,0.8261,O75936,BBOX1,Gamma-butyrobetaine dioxygenase
-acamprosate,Q9C0B1,0.8251,Q9C0B1,FTO,Alpha-ketoglutarate-dependent dioxygenase FTO
 acetylcysteine,Q92824,0.8153,Q92824,PCSK5,Proprotein convertase subtilisin/kexin type 5
 acetylcysteine,P16444,0.8107,P16444,DPEP1,Dipeptidase 1
-atomoxetine,P33261,0.8082,P33261,CYP2C19,Cytochrome P450 2C19
-H2L-5765834,P49795,0.8055,P49795,RGS19,Regulator of G-protein signaling 19
 beclomethasone,P14324,0.805,P14324,FDPS,Farnesyl pyrophosphate synthase
-trimebutine,P22888,0.8031,P22888,LHCGR,Lutropin-choriogonadotropic hormone receptor
 wiskostatin,Q16637,0.8028,Q16637,SMN1,Survival motor neuron protein
 alclometasone-dipropionate,P11473,0.8018,P11473,VDR,Vitamin D3 receptor
-beclomethasone,P80365,0.8004,P80365,HSD11B2,11-beta-hydroxysteroid dehydrogenase type 2
 atomoxetine,Q16572,0.7999,Q16572,SLC18A3,Vesicular acetylcholine transporter
-isbufylline,O43293,0.7956,O43293,DAPK3,Death-associated protein kinase 3
 amantadine,P39086,0.7947,P39086,GRIK1,"Glutamate receptor ionotropic, kainate 1"
-BMS-986020,O15439,0.7862,O15439,ABCC4,ATP-binding cassette sub-family C member 4
-acamprosate,P41229,0.7853,P41229,KDM5C,Lysine-specific demethylase 5C
-H2L-5765834,Q9GZU7,0.7797,Q9GZU7,CTDSP1,Carboxy-terminal domain RNA polymerase II polypeptide A small phosphatase 1
-KI-16425,O15439,0.7789,O15439,ABCC4,ATP-binding cassette sub-family C member 4
 acetylcysteine,P14324,0.7751,P14324,FDPS,Farnesyl pyrophosphate synthase
-acetylcysteine,P28838,0.773,P28838,LAP3,Cytosol aminopeptidase
-acamprosate,Q04760,0.7724,Q04760,GLO1,Lactoylglutathione lyase
-estradiol-valerate,Q13002,0.768,Q13002,GRIK2,"Glutamate receptor ionotropic, kainate 2"
-BMS-986020,Q9UBY5,0.7651,Q9UBY5,LPAR3,Lysophosphatidic acid receptor 3
-KI-16425,Q9UBY5,0.7645,Q9UBY5,LPAR3,Lysophosphatidic acid receptor 3
 acamprosate,P48058,0.7623,P48058,GRIA4,Glutamate receptor 4
-acetylcysteine,P41229,0.7611,P41229,KDM5C,Lysine-specific demethylase 5C
-amcinonide,Q9HBX9,0.7522,Q9HBX9,RXFP1,Relaxin receptor 1
 acetylcysteine,Q969F8,0.7514,Q969F8,KISS1R,KiSS-1 receptor
-estradiol-valerate,P37059,0.7465,P37059,HSD17B2,17-beta-hydroxysteroid dehydrogenase type 2
-acetylcysteine,P50391,0.7433,P50391,NPY4R,Neuropeptide Y receptor type 4
-amantadine,Q12772,0.7429,Q12772,SREBF2,Sterol regulatory element-binding protein 2
 acamprosate,Q01726,0.7408,Q01726,MC1R,Melanocyte-stimulating hormone receptor
 acetylcysteine,P24046,0.7393,P24046,GABRR1,Gamma-aminobutyric acid receptor subunit rho-1
-amcinonide,Q00G26,0.7304,Q00G26,PLIN5,Perilipin-5
 amcinonide,Q96PN6,0.7252,Q96PN6,ADCY10,Adenylate cyclase type 10
-trimebutine,Q5XXA6,0.7223,Q5XXA6,ANO1,Anoctamin-1
-BMS-986020,Q9NRA0,0.7179,Q9NRA0,SPHK2,Sphingosine kinase 2
-KI-16425,Q9NRA0,0.7158,Q9NRA0,SPHK2,Sphingosine kinase 2
 atomoxetine,P14920,0.7157,P14920,DAO,D-amino-acid oxidase
-beclomethasone,P10696,0.7155,P10696,ALPG,"Alkaline phosphatase, germ cell type"
 acamprosate,P29474,0.713,P29474,NOS3,Nitric oxide synthase 3
 acamprosate,P49019,0.7122,P49019,HCAR3,Hydroxycarboxylic acid receptor 3
-acamprosate,Q9UBB5,0.7105,Q9UBB5,MBD2,Methyl-CpG-binding domain protein 2
-isbufylline,P41229,0.7102,P41229,KDM5C,Lysine-specific demethylase 5C
-BMS-986020,Q9NPD5,0.7,Q9NPD5,SLCO1B3,Solute carrier organic anion transporter family member 1B3
 acetylcysteine,P53582,0.7,P53582,METAP1,Methionine aminopeptidase 1
-PD1-PDL-inhibitor-1,Q14457,0.6997,Q14457,BECN1,Beclin-1
 H2L-5765834,P14324,0.6964,P14324,FDPS,Farnesyl pyrophosphate synthase
-amantadine,Q96FL8,0.6902,Q96FL8,SLC47A1,Multidrug and toxin extrusion protein 1
-atomoxetine,P23415,0.685,P23415,GLRA1,Glycine receptor subunit alpha-1
-alclometasone-dipropionate,P14672,0.6832,P14672,SLC2A4,"Solute carrier family 2, facilitated glucose transporter member 4"
-alclometasone-dipropionate,Q9Y6L6,0.6821,Q9Y6L6,SLCO1B1,Solute carrier organic anion transporter family member 1B1
-estradiol-valerate,P03372,0.6753,P03372,ESR1,Estrogen receptor
-isbufylline,P21728,0.674,P21728,DRD1,D(1A) dopamine receptor
 neridronic-acid,Q05823,0.672,Q05823,RNASEL,2-5A-dependent ribonuclease
-amcinonide,P10276,0.6639,P10276,RARA,Retinoic acid receptor alpha
 trimebutine,Q8IZK6,0.6632,Q8IZK6,MCOLN2,Mucolipin-2
-beclomethasone,Q9UBB5,0.6564,Q9UBB5,MBD2,Methyl-CpG-binding domain protein 2
-acamprosate,Q9UPP1,0.6557,Q9UPP1,PHF8,Histone lysine demethylase PHF8
-genistein,O43451,0.65,O43451,MGAM,Maltase-glucoamylase
 acamprosate,P23467,0.6481,P23467,PTPRB,Receptor-type tyrosine-protein phosphatase beta
-genistein,P16152,0.6458,P16152,CBR1,Carbonyl reductase [NADPH] 1
-alclometasone-dipropionate,Q9HBX9,0.6435,Q9HBX9,RXFP1,Relaxin receptor 1
-acetylcysteine,Q15717,0.6408,Q15717,ELAVL1,ELAV-like protein 1
 beclomethasone,Q08828,0.6406,Q08828,ADCY1,Adenylate cyclase type 1
-trimebutine,Q12791,0.64,Q12791,KCNMA1,Calcium-activated potassium channel subunit alpha-1
-beclomethasone,Q6W5P4,0.631,Q6W5P4,NPSR1,Neuropeptide S receptor
-beclomethasone,P14672,0.6307,P14672,SLC2A4,"Solute carrier family 2, facilitated glucose transporter member 4"
-acetylcysteine,Q99895,0.6304,Q99895,CTRC,Chymotrypsin-C
-H2L-5765834,P36956,0.6303,P36956,SREBF1,Sterol regulatory element-binding protein 1
-genistein,Q9NPD5,0.625,Q9NPD5,SLCO1B3,Solute carrier organic anion transporter family member 1B3
-acamprosate,Q15717,0.6218,Q15717,ELAVL1,ELAV-like protein 1
-acamprosate,P49795,0.6196,P49795,RGS19,Regulator of G-protein signaling 19
-H2L-5765834,P16152,0.616,P16152,CBR1,Carbonyl reductase [NADPH] 1
 acamprosate,P24046,0.616,P24046,GABRR1,Gamma-aminobutyric acid receptor subunit rho-1
-beclomethasone,O00748,0.6108,O00748,CES2,Cocaine esterase
-beclomethasone,P08185,0.6104,P08185,SERPINA6,Corticosteroid-binding globulin
-acamprosate,B2RXH2,0.6,B2RXH2,KDM4E,Lysine-specific demethylase 4E
 PD1-PDL-inhibitor-1,P19235,0.5974,P19235,EPOR,Erythropoietin receptor
-isbufylline,Q9UKK3,0.5915,Q9UKK3,PARP4,Protein mono-ADP-ribosyltransferase PARP4
-genistein,P24557,0.59,P24557,TBXAS1,Thromboxane-A synthase
-beclomethasone,P42263,0.5898,P42263,GRIA3,Glutamate receptor 3
-alclometasone-dipropionate,P11926,0.5877,P11926,ODC1,Ornithine decarboxylase
 acamprosate,P78329,0.5867,P78329,CYP4F2,Cytochrome P450 4F2
-acamprosate,Q92959,0.5825,Q92959,SLCO2A1,Solute carrier organic anion transporter family member 2A1
 alclometasone-dipropionate,P14324,0.582,P14324,FDPS,Farnesyl pyrophosphate synthase
 alclometasone-dipropionate,P47211,0.5801,P47211,GALR1,Galanin receptor type 1
 beclomethasone,P18405,0.5775,P18405,SRD5A1,3-oxo-5-alpha-steroid 4-dehydrogenase 1
-estradiol-valerate,P08185,0.5753,P08185,SERPINA6,Corticosteroid-binding globulin
-wiskostatin,O94953,0.5744,O94953,KDM4B,Lysine-specific demethylase 4B
-H2L-5765834,P43681,0.57,P43681,CHRNA4,Neuronal acetylcholine receptor subunit alpha-4
-estradiol-valerate,P16152,0.5698,P16152,CBR1,Carbonyl reductase [NADPH] 1
-acamprosate,Q99714,0.5658,Q99714,HSD17B10,3-hydroxyacyl-CoA dehydrogenase type-2
-beclomethasone,O15399,0.5645,O15399,GRIN2D,"Glutamate receptor ionotropic, NMDA 2D"
 olvanil,O43603,0.5619,O43603,GALR2,Galanin receptor type 2
-isbufylline,O95461,0.56,O95461,LARGE1,Xylosyl- and glucuronyltransferase LARGE1
-H2L-5765834,P09923,0.5586,P09923,ALPI,Intestinal-type alkaline phosphatase
 amantadine,P14324,0.5579,P14324,FDPS,Farnesyl pyrophosphate synthase
-acetylcysteine,P49795,0.5557,P49795,RGS19,Regulator of G-protein signaling 19
-beclomethasone,Q14957,0.5531,Q14957,GRIN2C,"Glutamate receptor ionotropic, NMDA 2C"
 amcinonide,P13631,0.553,P13631,RARG,Retinoic acid receptor gamma
-wiskostatin,Q9Y6Q9,0.5523,Q9Y6Q9,NCOA3,Nuclear receptor coactivator 3
 trimebutine,Q16637,0.5504,Q16637,SMN1,Survival motor neuron protein
-beclomethasone,P22736,0.55,P22736,NR4A1,Nuclear receptor subfamily 4immunitygroup A member 1
-acetylcysteine,Q16881,0.5494,Q16881,TXNRD1,"Thioredoxin reductase 1, cytoplasmic"
 acetylcysteine,P32929,0.5444,P32929,CTH,Cystathionine gamma-lyase
 alclometasone-dipropionate,P41587,0.5444,P41587,VIPR2,Vasoactive intestinal polypeptide receptor 2
-beclomethasone,Q12772,0.5438,Q12772,SREBF2,Sterol regulatory element-binding protein 2
-alclometasone-dipropionate,Q13976,0.5388,Q13976,PRKG1,cGMP-dependent protein kinase 1
-genistein,P11474,0.5285,P11474,ESRRA,Steroid hormone receptor ERR1
-neridronic-acid,Q05932,0.5226,Q05932,FPGS,"Folylpolyglutamate synthase, mitochondrial"
-amantadine,Q13370,0.5157,Q13370,PDE3B,"cGMP-inhibited 3',5'-cyclic phosphodiesterase 3B"
-acetylcysteine,P78325,0.5121,P78325,ADAM8,Disintegrin and metalloproteinase domain-containing protein 8
-acetylcysteine,P14735,0.5093,P14735,IDE,Insulin-degrading enzyme
 genistein,P39086,0.5063,P39086,GRIK1,"Glutamate receptor ionotropic, kainate 1"
-H2L-5765834,P17516,0.5,P17516,AKR1C4,Aldo-keto reductase family 1 member C4
-genistein,O95718,0.5,O95718,ESRRB,Steroid hormone receptor ERR2

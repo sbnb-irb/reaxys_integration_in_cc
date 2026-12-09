@@ -1,78 +1,83 @@
 # Reaxys integration in Chemical Checker
 
-The Chemical Checker (CC) encodes small-molecule bioactivity as numerical signatures across 25 spaces. Here we expand it by integrating over 20 million compound–target interactions from the Reaxys database, producing an enriched chemical space — CC+Reaxys — with broader target coverage than the original CC alone. We release the updated type IV (B4) signaturizer, compound–target interaction classifiers for a 15-target panel (3 models per target) and 2,854 target models trained on public Chemical Checker 2026_04 labels.
+The Chemical Checker (CC) encodes small-molecule bioactivity as numerical signatures across 25 spaces. We integrate over 20 million compound–target interactions from Reaxys® into the binding (B4) space, producing CC+Reaxys, and release the updated type IV signaturizer together with 2,899 compound–target interaction models.
 
-Associated with: **Rojas, Dalton et al.** 
+Associated with: **Rojas, Dalton et al.**
 
+![Figure 3](assets/fig_03.png)
 
+*Compound–target interaction models built on CC+Reaxys type IV signatures: model construction (a), target and model coverage (b, c), per-target ΔAUPRC against CC alone (d), and overall performance (e).*
 
-## Overview
+## What's released
 
-1. **Signaturizer** (`models/signaturizer/cc_reaxys/B4`): local model that generates 128-dimension bioactivity signatures, CC+Reaxys type IV (B4), from SMILES.
-2. **Panel models** (`models/panel15/`): 45 classifiers, 15 targets x 3 final models, trained on CC+Reaxys B4 signatures and CC+Reaxys labels.
-3. **Public models** (`models/public/`): 2,854 classifiers, one per target (209 species), trained on CC+Reaxys B4 signatures and public CC 2026_04 labels. 882 are flagged high performing.
-4. **Metadata** (`metadata/`): `model_metadata.csv` (one row per model, 2,899) and the library predictions of the models on RepoHub and Prestwick (Supplementary Table 8, extended).
+| Path | Content |
+|---|---|
+| `models/signaturizer/cc_reaxys/B4` | CC+Reaxys type IV (B4) signaturizer: SMILES → 128-d signature |
+| `models/panel15/` | 45 models — 15 targets × 3 scaffold folds, CC+Reaxys labels |
+| `models/public/` | 2,854 models — one per target, 209 species (1,696 human), public CC 2026_04 labels; 882 high-performing |
+| `metadata/` | `model_metadata.csv` (one row per model) and the RepoHub / Prestwick predictions of Supplementary Table 8 |
 
-## Installation
+Panel targets — *only in CC+Reaxys*: BIRC7, NHERF2, PMAIP1, TNFRSF9, UGT8 · *great advantage*: C5AR1, CD274, GRIN2B, LPAR1, RIPK1 · *no advantage*: GCKR, KAT6A, MTAP, PCSK5, TFPI. Groups follow the CC vs CC+Reaxys comparison in the paper.
+
+## Install
 
 ```bash
 conda env create -f environment.yml
-conda activate bdf_models
+conda activate ccrx_env
 ```
 
-Tested with Python 3.10, scikit-learn 1.2.2, xgboost 2.1.3, tensorflow 2.15.1, signaturizer 1.1.16, rdkit 2024.09.3. Loading XGBoost models prints an "older version" warning; predictions are unaffected.
+Loading XGBoost models prints an "older version" warning; predictions are unaffected.
 
-## Usage
+## Use
 
-### 1. Generate signatures (`signaturize.ipynb`)
+**Signatures** (`signaturize.ipynb`):
 
 ```python
 from signaturizer import Signaturizer
 
 sign = Signaturizer(model_name="models/signaturizer/cc_reaxys/B4", local=True, verbose=False)
-results = sign.predict(smiles, molecule_fmt="SMILES", keys=smiles, drop_invalid=False)
-signatures = results.signature[~results.failed]   # (n_compounds, 128)
+res  = sign.predict(smiles, molecule_fmt="SMILES", keys=smiles, drop_invalid=False)
+signatures = res.signature[~res.failed]   # (n_compounds, 128)
 ```
 
-### 2. Predict a compound library (`predict_library.ipynb`)
+**Predictions** (`predict_library.ipynb`): set `INPUT`, `SMILES_COL` and `MODE` in the first code cell and run all cells. CPU only; `example_compounds.csv` has 20 compounds to try.
 
-SMILES -> InChI (RDKit) -> B4 signaturizer -> selected models. CPU only. Set `INPUT`, `SMILES_COL` and `MODE` in the first code cell and run all cells; `example_compounds.csv` has 20 compounds to try.
+- `MODE = "panel15"` — all 45 panel models.
+- `MODE = "public"` — `PUBLIC_SET` = `"high_performing"` (882), `"released"` (2,626) or `"all"` (2,854); `SPECIES = "Homo sapiens"` by default.
 
-* `MODE = "panel15"`: all 45 panel models at once.
-* `MODE = "public"`: `PUBLIC_SET` = `"high_performing"` (882 models), `"released"` (2,626) or `"all"` (2,854); `SPECIES = "Homo sapiens"` by default (`None` = all species); `UNIPROTS = [...]` restricts targets.
-
-Output in `predictions/`: `<mode>_probabilities.csv` (compounds x models), `<mode>_predicted_active.csv` (probability >= 0.5) and `<mode>_predicted_pairs.csv`.
-
-## Metadata
-
-`metadata/model_metadata.csv`: model id, UniProt, gene, protein name, species, training actives, architecture, training labels, held-out split, held-out actives, held-out AUPRC and F1, and the flags `support_rule_met`, `released_set`, `high_performing`, `default_selection`.
-
-`metadata/Supplementary_Table_8_*.tsv`: predictions (probability >= 0.5) of the models on RepoHub (6,598 compounds) and Prestwick (1,487 compounds), one row per model: `predicted_pairs`, `in_training`, `novel`. `in_training` is the set of known actives of the target in CC+Reaxys type 0 (panel) or the training actives of the model (public); the public tables also have `known_cc2026_not_sampled`. The public tables cover the 882 high-performing models. Probabilities of the public tables were stored as float16, so 12 of 1,764 rows are 1-2 pairs higher than a recomputation with the released models.
+Writes `<mode>_probabilities.csv`, `<mode>_predicted_active.csv` (p ≥ 0.5) and `<mode>_predicted_pairs.csv` to `predictions/`. For one value per panel target, average its three models; in the public set, `default_selection` marks the 482 human high-performing models.
 
 ## How the models were built
 
-* CC+Reaxys B4 signatures (128-d); negatives 1:100; at most 990 actives per model; 10-configuration grid (kNN, logistic regression, random forest, XGBoost, MLP) selected by inner CV on AUPRC; scaffold-grouped (Bemis-Murcko) held-out folds. A prediction is active at probability >= 0.5.
-* **Panel**: 5 disjoint scaffold held-out folds per target; the 3 models of a target come from 3 different folds (`heldout_split`). Selection rule: held-out AUPRC >= 0.90 and F1 >= 0.85, no annotated in-training RepoHub compound missed, most RepoHub-annotated compounds recovered, fewest in-training predictions. For the 5 targets with more than 990 actives (GRIN2B, RIPK1, CD274, C5AR1, LPAR1) each model is the best of 20 random draws of the training actives of its fold. The selection used RepoHub annotations, so recovery of those compounds is optimistic.
-* **Public**: public CC 2026_04 labels (real targets with at least 20 actives); one scaffold held-out fold per model, then the selected configuration refit on all data of the target. `support_rule_met`: training >= 10 and held-out >= 3 actives (2,631 models); `released_set`: support rule and scaffold fold (2,626); `high_performing`: released set and held-out AUPRC >= 0.90 (882). Models outside the support rule are included for completeness.
+CC+Reaxys B4 signatures; negatives sampled 1:100 from unannotated pairs; at most 990 actives per model; 10 configurations (kNN, logistic regression, random forest, XGBoost, MLP) selected by inner CV on AUPRC; Bemis–Murcko scaffold-grouped held-out folds. A prediction is active at p ≥ 0.5.
 
-## Panel models
+- **Panel** — 5 disjoint scaffold folds per target; the 3 released models come from 3 different folds. Candidates were screened on held-out AUPRC ≥ 0.90, F1 ≥ 0.85 and recovery of RepoHub annotations. For the 5 targets above 990 actives, each model is the best of 20 random draws of its fold's actives.
+- **Public** — public CC 2026_04 labels, targets with ≥ 20 actives; one scaffold fold per model, then the selected configuration refit on all data. `support_rule_met`: ≥ 10 training and ≥ 3 held-out actives (2,631); `released_set`: + scaffold fold (2,626); `high_performing`: + held-out AUPRC ≥ 0.90 (882).
 
-| Target gene | UniProt | Model group | Architectures (3 models) | Training actives | Held-out AUPRC (mean) | Held-out F1 (mean) | Target name |
-|---|---|---|---|---:|---:|---:|---|
-| BIRC7 | Q96CA5 | only in CC+Reaxys | LogisticRegression | 28-43 | 1.00 | 0.95 | Baculoviral IAP repeat-containing protein 7 |
-| NHERF2 | Q15599 | only in CC+Reaxys | LogisticRegression | 83-140 | 1.00 | 0.99 | Na(+)/H(+) exchange regulatory cofactor NHE-RF2 |
-| PMAIP1 | Q13794 | only in CC+Reaxys | LogisticRegression / MLPClassifier | 297-310 | 1.00 | 0.99 | Phorbol-12-myristate-13-acetate-induced protein 1 |
-| TNFRSF9 | Q07011 | only in CC+Reaxys | LogisticRegression / MLPClassifier | 96-188 | 0.99 | 0.98 | Tumor necrosis factor receptor superfamily member 9 |
-| UGT8 | Q16880 | only in CC+Reaxys | LogisticRegression / MLPClassifier | 192-458 | 1.00 | 1.00 | 2-hydroxyacylsphingosine 1-beta-galactosyltransferase |
-| C5AR1 | P21730 | great advantage | MLPClassifier | 990 | 0.99 | 0.97 | C5a anaphylatoxin chemotactic receptor 1 |
-| CD274 | Q9NZQ7 | great advantage | MLPClassifier | 990 | 0.99 | 0.97 | Programmed cell death 1 ligand 1 |
-| GRIN2B | Q13224 | great advantage | XGBClassifier | 990 | 0.93 | 0.91 | Glutamate receptor ionotropic, NMDA 2B |
-| LPAR1 | Q92633 | great advantage | LogisticRegression | 990 | 0.99 | 0.93 | Lysophosphatidic acid receptor 1 |
-| RIPK1 | Q13546 | great advantage | LogisticRegression | 990 | 0.98 | 0.87 | Receptor-interacting serine/threonine-protein kinase 1 |
-| GCKR | Q14397 | no advantage | LogisticRegression | 138-181 | 1.00 | 0.96 | Glucokinase regulatory protein |
-| KAT6A | Q92794 | no advantage | LogisticRegression / MLPClassifier | 570-774 | 1.00 | 0.98 | Histone acetyltransferase KAT6A |
-| MTAP | Q13126 | no advantage | MLPClassifier / RandomForestClassifier | 335-494 | 0.98 | 0.97 | S-methyl-5'-thioadenosine phosphorylase |
-| PCSK5 | Q92824 | no advantage | LogisticRegression / MLPClassifier | 57-62 | 1.00 | 0.97 | Proprotein convertase subtilisin/kexin type 5 |
-| TFPI | P10646 | no advantage | LogisticRegression / MLPClassifier | 800-821 | 1.00 | 0.98 | Tissue factor pathway inhibitor |
+Held-out AUPRC across the panel is 0.91–1.00 (F1 0.86–1.00); per-model values are in `metadata/model_metadata.csv`.
 
-**Model groups:** *only in CC+Reaxys*: target absent from the original CC; *great advantage*: present in CC, CC+Reaxys signatures give substantially better AUPRC; *no advantage*: present in CC, comparable performance.
+## Library annotations (Supplementary Table 8, extended)
+
+Predictions of the released models on two drug libraries, RepoHub (Broad Drug Repurposing Hub, 6,598 compounds) and Prestwick (1,487 compounds), one row per model, in `metadata/`:
+
+| File | Models | Rows |
+|---|---|---|
+| `Supplementary_Table_8_panel15_models_RepoHub.tsv` | panel (3 per target) | 45 |
+| `Supplementary_Table_8_panel15_models_Prestwick.tsv` | panel (3 per target) | 45 |
+| `Supplementary_Table_8_public882_RepoHub.tsv` | public, high-performing | 882 |
+| `Supplementary_Table_8_public882_Prestwick.tsv` | public, high-performing | 882 |
+
+Each row has the model information (target gene, UniProt, held-out AUPRC and F1, training actives; the panel files also have model group, model number, held-out scaffold fold and architecture) and these counts:
+
+- `predicted_pairs`: library compounds predicted active by the model (p ≥ 0.5).
+- `in_training`: predicted compounds that are known actives of the target. Panel: known actives in CC+Reaxys type 0. Public: the training actives of the model.
+- `known_cc2026_not_sampled` (public only): predicted compounds known active in CC 2026_04 but not in the model's training sample.
+- `novel`: predicted compounds not known as active for the target.
+
+For the public files, `predicted_pairs = in_training + known_cc2026_not_sampled + novel`. The files are the manuscript tables, unchanged. The public probabilities behind them were stored as float16, so 12 of the 1,764 public rows are 1–2 pairs higher than a recomputation with the released models (`predict_library.ipynb`) gives.
+
+## Data availability
+
+Chemical structures from the proprietary Reaxys® database are not redistributed. `preprocessing/` documents the extraction queries and the pipeline that turns raw Reaxys records into the B4 input, so the procedure is reproducible with RMC access. The signaturizer and all models are released here.
+
+Released under the MIT licence — see `LICENSE`.
