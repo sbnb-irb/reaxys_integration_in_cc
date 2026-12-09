@@ -1,0 +1,81 @@
+compound,model_id,probability,uniprot,gene,protein_name
+PD1-PDL-inhibitor-1,Q9NZQ7,1.0,Q9NZQ7,CD274,Programmed cell death 1 ligand 1
+NDT-9513727,P21730,1.0,P21730,C5AR1,C5a anaphylatoxin chemotactic receptor 1
+W-54011,P21730,1.0,P21730,C5AR1,C5a anaphylatoxin chemotactic receptor 1
+acamprosate,P41279,0.9999,P41279,MAP3K8,Mitogen-activated protein kinase kinase kinase 8
+atomoxetine,P25929,0.9996,P25929,NPY1R,Neuropeptide Y receptor type 1
+BMS-986020,Q92633,0.9993,Q92633,LPAR1,Lysophosphatidic acid receptor 1
+KI-16425,Q92633,0.9993,Q92633,LPAR1,Lysophosphatidic acid receptor 1
+atomoxetine,P48039,0.9988,P48039,MTNR1A,Melatonin receptor type 1A
+alclometasone-dipropionate,Q13332,0.9986,Q13332,PTPRS,Receptor-type tyrosine-protein phosphatase S
+beclomethasone,Q9UHC9,0.9974,Q9UHC9,NPC1L1,NPC1-like intracellular cholesterol transporter 1
+PD1-PDL-inhibitor-1,Q15116,0.9973,Q15116,PDCD1,Programmed cell death protein 1
+amcinonide,P04150,0.9969,P04150,NR3C1,Glucocorticoid receptor
+isbufylline,P23526,0.9968,P23526,AHCY,Adenosylhomocysteinase
+alclometasone-dipropionate,P13631,0.995,P13631,RARG,Retinoic acid receptor gamma
+estradiol-valerate,P62508,0.9925,P62508,ESRRG,Estrogen-related receptor gamma
+neridronic-acid,P14324,0.9911,P14324,FDPS,Farnesyl pyrophosphate synthase
+amcinonide,Q13332,0.9877,Q13332,PTPRS,Receptor-type tyrosine-protein phosphatase S
+atomoxetine,Q05940,0.9868,Q05940,SLC18A2,Synaptic vesicular amine transporter
+neridronic-acid,O95749,0.985,O95749,GGPS1,Geranylgeranyl pyrophosphate synthase
+wiskostatin,Q05193,0.9825,Q05193,DNM1,Dynamin-1
+W-54011,Q16581,0.9748,Q16581,C3AR1,C3a anaphylatoxin chemotactic receptor
+acetylcysteine,P15086,0.9696,P15086,CPB1,Carboxypeptidase B
+trimebutine,P51787,0.9668,P51787,KCNQ1,Potassium voltage-gated channel subfamily KQT member 1
+acetylcysteine,Q16348,0.9583,Q16348,SLC15A2,Solute carrier family 15 member 2
+acamprosate,O75936,0.9382,O75936,BBOX1,Gamma-butyrobetaine dioxygenase
+amcinonide,Q08828,0.935,Q08828,ADCY1,Adenylate cyclase type 1
+amantadine,Q13003,0.9209,Q13003,GRIK3,"Glutamate receptor ionotropic, kainate 3"
+amantadine,P42785,0.9203,P42785,PRCP,Lysosomal Pro-X carboxypeptidase
+trimebutine,O60706,0.9187,O60706,ABCC9,ATP-binding cassette sub-family C member 9
+alclometasone-dipropionate,P20701,0.915,P20701,ITGAL,Integrin alpha-L
+acetylcysteine,Q9P2J5,0.9142,Q9P2J5,LARS1,"Leucine--tRNA ligase, cytoplasmic"
+alclometasone-dipropionate,Q08828,0.9047,Q08828,ADCY1,Adenylate cyclase type 1
+alclometasone-dipropionate,O95470,0.9047,O95470,SGPL1,Sphingosine-1-phosphate lyase 1
+acamprosate,P39086,0.8702,P39086,GRIK1,"Glutamate receptor ionotropic, kainate 1"
+amantadine,P43004,0.8686,P43004,SLC1A2,Excitatory amino acid transporter 2
+acamprosate,P14324,0.8677,P14324,FDPS,Farnesyl pyrophosphate synthase
+amantadine,P48058,0.8606,P48058,GRIA4,Glutamate receptor 4
+H2L-5765834,Q9H1C0,0.8581,Q9H1C0,LPAR5,Lysophosphatidic acid receptor 5
+acamprosate,Q13003,0.8495,Q13003,GRIK3,"Glutamate receptor ionotropic, kainate 3"
+acetylcysteine,Q16549,0.8477,Q16549,PCSK7,Proprotein convertase subtilisin/kexin type 7
+amantadine,Q15125,0.8472,Q15125,EBP,"3-beta-hydroxysteroid-Delta(8),Delta(7)-isomerase"
+acetylcysteine,Q13003,0.8388,Q13003,GRIK3,"Glutamate receptor ionotropic, kainate 3"
+acamprosate,Q16348,0.8304,Q16348,SLC15A2,Solute carrier family 15 member 2
+genistein,P62508,0.8302,P62508,ESRRG,Estrogen-related receptor gamma
+acetylcysteine,O75936,0.8261,O75936,BBOX1,Gamma-butyrobetaine dioxygenase
+acetylcysteine,Q92824,0.8153,Q92824,PCSK5,Proprotein convertase subtilisin/kexin type 5
+acetylcysteine,P16444,0.8107,P16444,DPEP1,Dipeptidase 1
+beclomethasone,P14324,0.805,P14324,FDPS,Farnesyl pyrophosphate synthase
+wiskostatin,Q16637,0.8028,Q16637,SMN1,Survival motor neuron protein
+alclometasone-dipropionate,P11473,0.8018,P11473,VDR,Vitamin D3 receptor
+atomoxetine,Q16572,0.7999,Q16572,SLC18A3,Vesicular acetylcholine transporter
+amantadine,P39086,0.7947,P39086,GRIK1,"Glutamate receptor ionotropic, kainate 1"
+acetylcysteine,P14324,0.7751,P14324,FDPS,Farnesyl pyrophosphate synthase
+acamprosate,P48058,0.7623,P48058,GRIA4,Glutamate receptor 4
+acetylcysteine,Q969F8,0.7514,Q969F8,KISS1R,KiSS-1 receptor
+acamprosate,Q01726,0.7408,Q01726,MC1R,Melanocyte-stimulating hormone receptor
+acetylcysteine,P24046,0.7393,P24046,GABRR1,Gamma-aminobutyric acid receptor subunit rho-1
+amcinonide,Q96PN6,0.7252,Q96PN6,ADCY10,Adenylate cyclase type 10
+atomoxetine,P14920,0.7157,P14920,DAO,D-amino-acid oxidase
+acamprosate,P29474,0.713,P29474,NOS3,Nitric oxide synthase 3
+acamprosate,P49019,0.7122,P49019,HCAR3,Hydroxycarboxylic acid receptor 3
+acetylcysteine,P53582,0.7,P53582,METAP1,Methionine aminopeptidase 1
+H2L-5765834,P14324,0.6964,P14324,FDPS,Farnesyl pyrophosphate synthase
+neridronic-acid,Q05823,0.672,Q05823,RNASEL,2-5A-dependent ribonuclease
+trimebutine,Q8IZK6,0.6632,Q8IZK6,MCOLN2,Mucolipin-2
+acamprosate,P23467,0.6481,P23467,PTPRB,Receptor-type tyrosine-protein phosphatase beta
+beclomethasone,Q08828,0.6406,Q08828,ADCY1,Adenylate cyclase type 1
+acamprosate,P24046,0.616,P24046,GABRR1,Gamma-aminobutyric acid receptor subunit rho-1
+PD1-PDL-inhibitor-1,P19235,0.5974,P19235,EPOR,Erythropoietin receptor
+acamprosate,P78329,0.5867,P78329,CYP4F2,Cytochrome P450 4F2
+alclometasone-dipropionate,P14324,0.582,P14324,FDPS,Farnesyl pyrophosphate synthase
+alclometasone-dipropionate,P47211,0.5801,P47211,GALR1,Galanin receptor type 1
+beclomethasone,P18405,0.5775,P18405,SRD5A1,3-oxo-5-alpha-steroid 4-dehydrogenase 1
+olvanil,O43603,0.5619,O43603,GALR2,Galanin receptor type 2
+amantadine,P14324,0.5579,P14324,FDPS,Farnesyl pyrophosphate synthase
+amcinonide,P13631,0.553,P13631,RARG,Retinoic acid receptor gamma
+trimebutine,Q16637,0.5504,Q16637,SMN1,Survival motor neuron protein
+acetylcysteine,P32929,0.5444,P32929,CTH,Cystathionine gamma-lyase
+alclometasone-dipropionate,P41587,0.5444,P41587,VIPR2,Vasoactive intestinal polypeptide receptor 2
+genistein,P39086,0.5063,P39086,GRIK1,"Glutamate receptor ionotropic, kainate 1"

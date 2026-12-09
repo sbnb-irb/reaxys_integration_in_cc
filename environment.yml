@@ -1,4 +1,4 @@
-name: bdf_models
+name: ccrx_env
 channels:
   - anaconda
   - conda-forge
