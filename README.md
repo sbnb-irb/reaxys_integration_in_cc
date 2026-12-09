@@ -1,6 +1,6 @@
 # Reaxys integration in Chemical Checker
 
-The Chemical Checker (CC) encodes small-molecule bioactivity as numerical signatures across 25 spaces. We integrate over 20 million compound–target interactions from Reaxys® into the binding (B4) space, producing CC+Reaxys, and release the updated type IV signaturizer together with 2,899 compound–target interaction models.
+The Chemical Checker (CC) encodes small-molecule bioactivity as numerical signatures across 25 spaces. We integrate over 20 million compound–target interactions from Reaxys® into the binding (B4) space, producing CC+Reaxys, and release the updated type IV signaturizer together with compound–target interaction models: 2,854 for public targets (CC v2026_04) and 45 for 15 CC+Reaxys panel targets (3 models per target).
 
 Associated with: **Rojas, Dalton et al.**
 
